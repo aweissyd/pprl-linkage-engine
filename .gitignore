@@ -1,0 +1,10 @@
+.venv/
+.nox/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+data/
+*.secret
+*.log
+spark-warehouse/

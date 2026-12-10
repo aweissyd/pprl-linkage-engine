@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pprl"
+version = "0.1.0"
+description = "Privacy-preserving patient record linkage across hospitals, with the re-identification attacks that bound it."
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+license = "MIT"
+dependencies = [
+  "numpy>=2.0",
+  "pandas>=2.2",
+  "scipy>=1.13",
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
+  "pydantic>=2.7",
+]
+
+[project.optional-dependencies]
+spark = ["pyspark==4.0.*", "pyarrow>=16"]
+dev = ["pytest>=8", "httpx>=0.27", "ruff>=0.6", "nox>=2024.4"]
+
+[project.scripts]
+pprl = "pprl.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pprl"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q -p no:warnings"
+markers = ["spark: needs a local Spark session"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "N"]
+ignore = ["E501", "N803", "N806", "N812"]
